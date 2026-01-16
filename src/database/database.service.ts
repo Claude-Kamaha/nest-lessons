@@ -13,8 +13,9 @@ export class DatabaseService extends PrismaClient implements OnModuleInit {
       throw new Error('DATABASE_URL is not defined');
     }
 
-    const pool = new Pool({ connectionString });
-    const adapter = new PrismaNeon(pool as any);
+const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL });
+const prisma = new PrismaClient({ adapter: adapter });
+
 
     // Pass the adapter to PrismaClient
     super({ adapter });
